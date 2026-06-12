@@ -1,0 +1,50 @@
+#!/bin/bash
+
+set -e
+
+# ディレクトリ作成
+mkdir -p data/clean
+mkdir -p data/noisy
+mkdir -p result
+
+# ===== コンパイル =====
+echo "=== Compiling ==="
+gcc -o program/data_generate   program/data_generate.c   -lm
+gcc -o program/ae_train         program/ae_train.c         -lm
+gcc -o program/dae_train        program/dae_train.c        -lm
+gcc -o program/ae_encoder_test  program/ae_encoder_test.c  -lm
+gcc -o program/ae_decoder_test  program/ae_decoder_test.c  -lm
+gcc -o program/dae_encoder_test program/dae_encoder_test.c -lm
+gcc -o program/dae_decoder_test program/dae_decoder_test.c -lm
+gcc -o program/mse              program/mse.c              -lm
+echo "=== Compile done ==="
+
+# ===== 実行 =====
+echo "=== Step1: data_generate ==="
+cd program && ./data_generate && cd ..
+
+echo "=== Step2: ae_train ==="
+cd program && ./ae_train && cd ..
+
+echo "=== Step3: dae_train ==="
+cd program && ./dae_train && cd ..
+
+echo "=== Step4: ae_encoder_test ==="
+cd program && ./ae_encoder_test && cd ..
+
+echo "=== Step5: ae_decoder_test ==="
+cd program && ./ae_decoder_test && cd ..
+
+echo "=== Step6: dae_encoder_test ==="
+cd program && ./dae_encoder_test && cd ..
+
+echo "=== Step7: dae_decoder_test ==="
+cd program && ./dae_decoder_test && cd ..
+
+echo "=== Step8: mse ==="
+cd program && ./mse && cd ..
+
+echo "=== Step9: gnuplot ==="
+gnuplot graph.pl
+
+echo "=== All done ==="

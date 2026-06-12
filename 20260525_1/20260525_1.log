@@ -1,0 +1,296 @@
+This is e-upTeX, Version 3.141592653-p4.1.0-u1.29-230214-2.6 (utf8.euc) (TeX Live 2023/Debian) (preloaded format=platex 2026.4.11)  12 JUN 2026 18:19
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**20260525_1.tex
+(./20260525_1.tex
+pLaTeX2e <2023-02-14>+1, based on
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(/usr/share/texlive/texmf-dist/tex/platex/base/jarticle.cls
+Document Class: jarticle 2020/09/30 v1.8f Standard pLaTeX class
+\c@@paper=\count186
+(/usr/share/texlive/texmf-dist/tex/platex/base/jsize12.clo
+File: jsize12.clo 2020/09/30 v1.8f Standard pLaTeX file (size option)
+)
+\c@part=\count187
+\c@section=\count188
+\c@subsection=\count189
+\c@subsubsection=\count190
+\c@paragraph=\count191
+\c@subparagraph=\count192
+\c@figure=\count193
+\c@table=\count194
+\abovecaptionskip=\skip48
+\belowcaptionskip=\skip49
+\symmincho=\mathgroup4
+LaTeX Font Info:    Overwriting symbol font `mincho' in version `bold'
+(Font)                  JY1/mc/m/n --> JY1/gt/m/n on input line 615.
+\toclineskip=\dimen156
+\@lnumwidth=\dimen157
+\bibindent=\dimen158
+\heisei=\count195
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks18
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: dvips.def on input line 107.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/dvips.def
+File: dvips.def 2022/09/22 v3.1e Graphics/color driver for dvips
+))
+\Gin@req@height=\dimen159
+\Gin@req@width=\dimen160
+)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-dvips.def
+File: l3backend-dvips.def 2024-01-04 L3 backend support: dvips
+\l__pdf_internal_box=\box68
+\g__pdf_backend_object_int=\count196
+\l__pdf_backend_content_box=\box69
+\l__pdf_backend_model_box=\box70
+\g__pdf_backend_annotation_int=\count197
+\g__pdf_backend_link_int=\count198
+\g__pdf_backend_link_sf_int=\count199
+)
+(./20260525_1.aux)
+\openout1 = `20260525_1.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for JY1/mc/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for JT1/mc/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Font shape `JT1/mc/bx/n' in size <17.28> not available
+(Font)              Font shape `JT1/gt/m/n' tried instead on input line 28.
+LaTeX Font Info:    Font shape `JY1/mc/bx/n' in size <17.28> not available
+(Font)              Font shape `JY1/gt/m/n' tried instead on input line 28.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 53.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 53.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 53.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 60.
+File: project1/data/noisy/dae_study_sample0_z8.eps Graphic file (type eps)
+ <project1/data/noisy/dae_study_sample0_z8.eps>
+File: project2/data/noisy/dae_study_sample0_z8.eps Graphic file (type eps)
+
+<project2/data/noisy/dae_study_sample0_z8.eps>
+File: project3/data/noisy/dae_study_sample0_z8.eps Graphic file (type eps)
+
+<project3/data/noisy/dae_study_sample0_z8.eps>
+File: project4/data/noisy/dae_study_sample0_z8.eps Graphic file (type eps)
+
+<project4/data/noisy/dae_study_sample0_z8.eps>
+File: project5/data/noisy/dae_study_sample0_z8.eps Graphic file (type eps)
+
+<project5/data/noisy/dae_study_sample0_z8.eps>
+File: project1/data/noisy/unseen_sample0_z8.eps Graphic file (type eps)
+
+<project1/data/noisy/unseen_sample0_z8.eps>
+File: project2/data/noisy/unseen_sample0_z8.eps Graphic file (type eps)
+
+<project2/data/noisy/unseen_sample0_z8.eps>
+File: project3/data/noisy/unseen_sample0_z8.eps Graphic file (type eps)
+
+<project3/data/noisy/unseen_sample0_z8.eps>
+File: project4/data/noisy/unseen_sample0_z8.eps Graphic file (type eps)
+
+<project4/data/noisy/unseen_sample0_z8.eps>
+File: project5/data/noisy/unseen_sample0_z8.eps Graphic file (type eps)
+
+<project5/data/noisy/unseen_sample0_z8.eps> [1
+
+]
+LaTeX Font Info:    Font shape `JT1/mc/bx/n' in size <14.4> not available
+(Font)              Font shape `JT1/gt/m/n' tried instead on input line 126.
+LaTeX Font Info:    Font shape `JY1/mc/bx/n' in size <14.4> not available
+(Font)              Font shape `JY1/gt/m/n' tried instead on input line 126.
+File: E_graph.eps Graphic file (type eps)
+ <E_graph.eps> [2]
+File: ../20260525_2/project1/data/clean/unseen_sample0_z0.eps Graphic file (typ
+e eps)
+
+<../20260525_2/project1/data/clean/unseen_sample0_z0.eps>
+File: ../20260525_2/project1/data/clean/unseen_sample0_z4.eps Graphic file (typ
+e eps)
+
+<../20260525_2/project1/data/clean/unseen_sample0_z4.eps>
+File: ../20260525_2/project1/data/clean/unseen_sample0_z8.eps Graphic file (typ
+e eps)
+
+<../20260525_2/project1/data/clean/unseen_sample0_z8.eps>
+File: ../20260525_2/project1/data/clean/unseen_sample0_z12.eps Graphic file (ty
+pe eps)
+
+<../20260525_2/project1/data/clean/unseen_sample0_z12.eps>
+File: project1/result/ae_sample0_z0_y1.eps Graphic file (type eps)
+
+<project1/result/ae_sample0_z0_y1.eps>
+File: project1/result/ae_sample0_z4_y1.eps Graphic file (type eps)
+ <project1/result/ae_sample0_z4_y1.eps>
+File: project1/result/ae_sample0_z8_y1.eps Graphic file (type eps)
+
+<project1/result/ae_sample0_z8_y1.eps>
+File: project1/result/ae_sample0_z12_y1.eps Graphic file (type eps)
+ <project1/result/ae_sample0_z12_y1.eps>
+File: project2/result/ae_sample0_z0_y1.eps Graphic file (type eps)
+
+<project2/result/ae_sample0_z0_y1.eps>
+File: project2/result/ae_sample0_z4_y1.eps Graphic file (type eps)
+ <project2/result/ae_sample0_z4_y1.eps>
+File: project2/result/ae_sample0_z8_y1.eps Graphic file (type eps)
+
+<project2/result/ae_sample0_z8_y1.eps>
+File: project2/result/ae_sample0_z12_y1.eps Graphic file (type eps)
+ <project2/result/ae_sample0_z12_y1.eps>
+File: project3/result/ae_sample0_z0_y1.eps Graphic file (type eps)
+
+<project3/result/ae_sample0_z0_y1.eps>
+File: project3/result/ae_sample0_z4_y1.eps Graphic file (type eps)
+ <project3/result/ae_sample0_z4_y1.eps>
+File: project3/result/ae_sample0_z8_y1.eps Graphic file (type eps)
+
+<project3/result/ae_sample0_z8_y1.eps>
+File: project3/result/ae_sample0_z12_y1.eps Graphic file (type eps)
+ <project3/result/ae_sample0_z12_y1.eps>
+[3] [4]
+File: project4/result/ae_sample0_z0_y1.eps Graphic file (type eps)
+ <project4/result/ae_sample0_z0_y1.eps>
+File: project4/result/ae_sample0_z4_y1.eps Graphic file (type eps)
+
+<project4/result/ae_sample0_z4_y1.eps>
+File: project4/result/ae_sample0_z8_y1.eps Graphic file (type eps)
+ <project4/result/ae_sample0_z8_y1.eps>
+File: project4/result/ae_sample0_z12_y1.eps Graphic file (type eps)
+
+<project4/result/ae_sample0_z12_y1.eps>
+File: project5/result/ae_sample0_z0_y1.eps Graphic file (type eps)
+ <project5/result/ae_sample0_z0_y1.eps>
+File: project5/result/ae_sample0_z4_y1.eps Graphic file (type eps)
+
+<project5/result/ae_sample0_z4_y1.eps>
+File: project5/result/ae_sample0_z8_y1.eps Graphic file (type eps)
+ <project5/result/ae_sample0_z8_y1.eps>
+File: project5/result/ae_sample0_z12_y1.eps Graphic file (type eps)
+
+<project5/result/ae_sample0_z12_y1.eps> [5]
+File: ../20260525_2/project1/data/clean/unseen_sample60_z0.eps Graphic file (ty
+pe eps)
+
+<../20260525_2/project1/data/clean/unseen_sample60_z0.eps>
+File: ../20260525_2/project1/data/clean/unseen_sample60_z4.eps Graphic file (ty
+pe eps)
+
+<../20260525_2/project1/data/clean/unseen_sample60_z4.eps>
+File: ../20260525_2/project1/data/clean/unseen_sample60_z8.eps Graphic file (ty
+pe eps)
+
+<../20260525_2/project1/data/clean/unseen_sample60_z8.eps>
+File: ../20260525_2/project1/data/clean/unseen_sample60_z12.eps Graphic file (t
+ype eps)
+
+<../20260525_2/project1/data/clean/unseen_sample60_z12.eps>
+File: project1/result/ae_sample60_z0_y1.eps Graphic file (type eps)
+
+<project1/result/ae_sample60_z0_y1.eps>
+File: project1/result/ae_sample60_z4_y1.eps Graphic file (type eps)
+
+<project1/result/ae_sample60_z4_y1.eps>
+File: project1/result/ae_sample60_z8_y1.eps Graphic file (type eps)
+
+<project1/result/ae_sample60_z8_y1.eps>
+File: project1/result/ae_sample60_z12_y1.eps Graphic file (type eps)
+
+<project1/result/ae_sample60_z12_y1.eps>
+File: project2/result/ae_sample60_z0_y1.eps Graphic file (type eps)
+
+<project2/result/ae_sample60_z0_y1.eps>
+File: project2/result/ae_sample60_z4_y1.eps Graphic file (type eps)
+
+<project2/result/ae_sample60_z4_y1.eps>
+File: project2/result/ae_sample60_z8_y1.eps Graphic file (type eps)
+
+<project2/result/ae_sample60_z8_y1.eps>
+File: project2/result/ae_sample60_z12_y1.eps Graphic file (type eps)
+
+<project2/result/ae_sample60_z12_y1.eps>
+File: project3/result/ae_sample60_z0_y1.eps Graphic file (type eps)
+
+<project3/result/ae_sample60_z0_y1.eps>
+File: project3/result/ae_sample60_z4_y1.eps Graphic file (type eps)
+
+<project3/result/ae_sample60_z4_y1.eps>
+File: project3/result/ae_sample60_z8_y1.eps Graphic file (type eps)
+
+<project3/result/ae_sample60_z8_y1.eps>
+File: project3/result/ae_sample60_z12_y1.eps Graphic file (type eps)
+
+<project3/result/ae_sample60_z12_y1.eps> [6]
+File: project4/result/ae_sample60_z0_y1.eps Graphic file (type eps)
+
+<project4/result/ae_sample60_z0_y1.eps>
+File: project4/result/ae_sample60_z4_y1.eps Graphic file (type eps)
+
+<project4/result/ae_sample60_z4_y1.eps>
+File: project4/result/ae_sample60_z8_y1.eps Graphic file (type eps)
+
+<project4/result/ae_sample60_z8_y1.eps>
+File: project4/result/ae_sample60_z12_y1.eps Graphic file (type eps)
+
+<project4/result/ae_sample60_z12_y1.eps>
+File: project5/result/ae_sample60_z0_y1.eps Graphic file (type eps)
+
+<project5/result/ae_sample60_z0_y1.eps>
+File: project5/result/ae_sample60_z4_y1.eps Graphic file (type eps)
+
+<project5/result/ae_sample60_z4_y1.eps>
+File: project5/result/ae_sample60_z8_y1.eps Graphic file (type eps)
+
+<project5/result/ae_sample60_z8_y1.eps>
+File: project5/result/ae_sample60_z12_y1.eps Graphic file (type eps)
+
+<project5/result/ae_sample60_z12_y1.eps> [7] (./20260525_1.aux)
+ ***********
+pLaTeX2e <2023-02-14>+1, based on
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+ ***********
+ ) 
+Here is how much of TeX's memory you used:
+ 1274 strings out of 475989
+ 30682 string characters out of 5789699
+ 1926820 words of memory out of 5000000
+ 23451 multiletter control sequences out of 15000+600000
+ 568476 words of font info for 77 fonts, out of 8000000 for 9000
+ 264 hyphenation exceptions out of 8191
+ 57i,9n,65p,202b,401s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+Output written on 20260525_1.dvi (7 pages, 15476 bytes).

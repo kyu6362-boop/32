@@ -1,0 +1,76 @@
+# graph.pl - AE vs DAE 結果可視化スクリプト
+# 実行: gnuplot graph.pl
+
+set terminal postscript eps enhanced
+set samples 100
+
+# ===== 1. lossグラフ =====
+set output "result/loss_graph.eps"
+set title "AE vs DAE Loss"
+set xlabel "epoch"
+set ylabel "loss"
+set key top right
+plot "../result/ae_1_loss.dat" using 1:2 with lines title "AE" lw 2, \
+     "../result/dae_1_loss.dat" using 1:2 with lines title "DAE" lw 2
+
+# ===== 2. 復元画像（1枚ずつ） =====
+set palette gray
+set cbrange [0:1]
+unset key
+unset colorbox
+
+# サンプルインデックス: 0, 20, 40, 60, 80
+sample_list = "0 20 40 60 80"
+
+do for [i=1:5] {
+    idx = word(sample_list, i)
+
+    # clean入力
+    set output sprintf("../result/clean_sample%s.eps", idx)
+    set title sprintf("Clean Input (sample %s)", idx)
+    set xlabel "X"
+    set ylabel "Y"
+    plot sprintf("../data/clean/unseen_sample%s_input.dat", idx) \
+        using 2:1:3 with image notitle
+
+    # noisy入力
+    set output sprintf("../result/noisy_sample%s.eps", idx)
+    set title sprintf("Noisy Input (sample %s)", idx)
+    plot sprintf("../data/noisy/unseen_sample%s_input.dat", idx) \
+        using 2:1:3 with image notitle
+
+    # AE復元結果
+    set output sprintf("../result/ae_sample%s_y1.eps", idx)
+    set title sprintf("AE Output (sample %s)", idx)
+    plot sprintf("../result/ae_sample%s_y1.dat", idx) \
+        using 2:1:3 with image notitle
+
+    # DAE復元結果
+    set output sprintf("../result/dae_sample%s_y1.eps", idx)
+    set title sprintf("DAE Output (sample %s)", idx)
+    plot sprintf("../result/dae_sample%s_y1.dat", idx) \
+        using 2:1:3 with image notitle
+}
+
+# ===== 3. 潜在空間z（1枚ずつ） =====
+set palette rgbformulae 33,13,10
+set cbrange [0:1]
+set colorbox
+
+do for [i=1:5] {
+    idx = word(sample_list, i)
+
+    # AE潜在空間z
+    set output sprintf("../result/ae_sample%s_z1.eps", idx)
+    set title sprintf("AE Latent z (sample %s)", idx)
+    set xlabel "X"
+    set ylabel "Y"
+    plot sprintf("../result/ae_sample%s_z1.dat", idx) \
+        using 2:1:3 with image notitle
+
+    # DAE潜在空間z
+    set output sprintf("../result/dae_sample%s_z1.eps", idx)
+    set title sprintf("DAE Latent z (sample %s)", idx)
+    plot sprintf("../result/dae_sample%s_z1.dat", idx) \
+        using 2:1:3 with image notitle
+}

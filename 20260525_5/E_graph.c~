@@ -1,0 +1,55 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+ 
+#define N_PROJECT 5
+ 
+int main(void)
+{
+    FILE *fp;
+    char fname[256];
+    double val;
+ 
+    FILE *fp_noisy=fopen("E_noisy.dat","w");
+    if(!fp_noisy){fprintf(stdout,"Cannot open E_noisy.dat\n");return 1;}
+ 
+    FILE *fp_ae=fopen("E_ae.dat","w");
+    if(!fp_ae){fprintf(stdout,"Cannot open E_ae.dat\n");return 1;}
+ 
+    FILE *fp_dae=fopen("E_dae.dat","w");
+    if(!fp_dae){fprintf(stdout,"Cannot open E_dae.dat\n");return 1;}
+ 
+    for(int p=1;p<=N_PROJECT;p++){
+ 
+        /* MSE_noisy.dat */
+        sprintf(fname,"project%d/result/MSE_noisy.dat",p);
+        fp=fopen(fname,"r");
+        if(!fp){fprintf(stdout,"Cannot open %s\n",fname);return 1;}
+        fscanf(fp,"%lf",&val);
+        fclose(fp);
+        fprintf(fp_noisy,"%d %f\n",p,val);
+ 
+        /* MSE_ae.dat */
+        sprintf(fname,"project%d/result/MSE_ae.dat",p);
+        fp=fopen(fname,"r");
+        if(!fp){fprintf(stdout,"Cannot open %s\n",fname);return 1;}
+        fscanf(fp,"%lf",&val);
+        fclose(fp);
+        fprintf(fp_ae,"%d %f\n",p,val);
+ 
+        /* MSE_dae.dat */
+        sprintf(fname,"project%d/result/MSE_dae.dat",p);
+        fp=fopen(fname,"r");
+        if(!fp){fprintf(stdout,"Cannot open %s\n",fname);return 1;}
+        fscanf(fp,"%lf",&val);
+        fclose(fp);
+        fprintf(fp_dae,"%d %f\n",p,val);
+    }
+ 
+    fclose(fp_noisy);
+    fclose(fp_ae);
+    fclose(fp_dae);
+ 
+    printf("done\n");
+    return 0;
+}

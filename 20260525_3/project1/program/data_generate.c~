@@ -1,0 +1,246 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#include<time.h>
+
+#define MAX_IH 64
+#define MAX_IW 64
+#define MAX_IN 3
+#define MAX_SAMPLE 100
+#define MAX_N_BLOCK 100
+#define N_PATTERN 5
+#define N_BLOCK2 20
+
+static int IH,IW,IN;
+static int BH,BW;
+static int sample_n;
+static int n_block;
+
+static double X[MAX_IH][MAX_IW][MAX_IN];
+static double Xclean[MAX_IH][MAX_IW][MAX_IN];
+static double Xnoisy[MAX_IH][MAX_IW][MAX_IN];
+
+static int BP[MAX_N_BLOCK][2];
+static int CP[MAX_N_BLOCK][2];
+
+static void block(double Xin[MAX_IH][MAX_IW][MAX_IN])
+{
+    for(int y=0;y<IH;y++)
+        for(int x=0;x<IW;x++)
+            for(int a=0;a<IN;a++)
+                Xin[y][x][a]=0.0;
+
+    for(int s=0;s<n_block;s++){
+        int by=IH/8+rand()%(IH*5/8+1);
+        int bx=IW/8+rand()%(IW*5/8+1);
+        for(int y=0;y<BH;y++)
+            for(int x=0;x<BW;x++)
+                for(int a=0;a<IN;a++)
+                    Xin[by+y][bx+x][a]=1.0;
+        BP[s][0]=by;
+        BP[s][1]=bx;
+    }
+}
+
+static void block1(double Xout[MAX_IH][MAX_IW][MAX_IN], int dy, int dx)
+{
+    for(int y=0;y<IH;y++)
+        for(int x=0;x<IW;x++)
+            for(int a=0;a<IN;a++)
+                Xout[y][x][a]=0.0;
+
+    for(int b=0;b<n_block;b++){
+        int by=BP[b][0];
+        int bx=BP[b][1];
+        CP[b][0]=by+dy;
+        CP[b][1]=bx+dx;
+        for(int y=0;y<BH;y++)
+            for(int x=0;x<BW;x++)
+                for(int a=0;a<IN;a++){
+                    int ny=by+y+dy;
+                    int nx=bx+x+dx;
+                    if(ny>=0&&ny<IH&&nx>=0&&nx<IW)
+                        Xout[ny][nx][a]=1.0;
+                }
+    }
+}
+
+static void block2(double Xout[MAX_IH][MAX_IW][MAX_IN])
+{
+    for(int y=0;y<IH;y++)
+        for(int x=0;x<IW;x++)
+            for(int a=0;a<IN;a++)
+                Xout[y][x][a]=0.0;
+
+    for(int b=0;b<n_block;b++){
+        int by=CP[b][0];
+        int bx=CP[b][1];
+        int dy=(rand()%2==0)?((rand()%2?1:-1)):0;
+        int dx=(rand()%2==0)?((rand()%2?1:-1)):0;
+        for(int y=0;y<BH;y++)
+            for(int x=0;x<BW;x++)
+                for(int a=0;a<IN;a++){
+                    int ny=by+y+dy;
+                    int nx=bx+x+dx;
+                    if(ny>=0&&ny<IH&&nx>=0&&nx<IW)
+                        Xout[ny][nx][a]=1.0;
+                }
+    }
+}
+
+static void plusnoise(double Xout[MAX_IH][MAX_IW][MAX_IN], int p)
+{
+    for(int i=0;i<p;i++){
+        int py=rand()%IH;
+        int px=rand()%IW;
+        int pa=rand()%IN;
+        Xout[py][px][pa]=1.0;
+    }
+}
+
+int main(void)
+{
+    srand((unsigned int)time(NULL));
+
+    IH=64;
+    IW=64;
+    IN=1;
+    sample_n=100;
+    n_block=16;
+    BH=IH/8;
+    BW=IW/8;
+
+    int noise_p=(int)(IH*IW*IN*0.05);
+    int step=sample_n/N_PATTERN;
+    char fname[256];
+    FILE *fp;
+
+    /* 5パターンの移動量 */
+    int ychange[5]={-IH/8, -IH/8, +IH/8, +IH/8, 0};
+    int xchange[5]={-IW/8, +IW/8, -IW/8, +IW/8, 0};
+
+    /* ===== ベース画像生成 ===== */
+    block(X);
+
+    /* ===== 4種datファイルを開く ===== */
+    fp=fopen("../data/clean/ae_study_input.dat","w");
+    if(!fp){fprintf(fp,"Cannot open ae_study_input.dat\n");return 1;}
+    fclose(fp);
+
+    fp=fopen("../data/noisy/dae_study_input.dat","w");
+    if(!fp){fprintf(fp,"Cannot open dae_study_input.dat\n");return 1;}
+    fclose(fp);
+
+    fp=fopen("../data/clean/unseen_input.dat","w");
+    if(!fp){fprintf(fp,"Cannot open unseen_input.dat(clean)\n");return 1;}
+    fclose(fp);
+
+    fp=fopen("../data/noisy/unseen_input.dat","w");
+    if(!fp){fprintf(fp,"Cannot open unseen_input.dat(noisy)\n");return 1;}
+    fclose(fp);
+
+    int k=0;
+    for(int p=0;p<N_PATTERN;p++){
+
+        /* block1でCP[]を設定 */
+        block1(X, ychange[p], xchange[p]);
+
+        for(int j=0;j<N_BLOCK2;j++){
+
+            /* ===== 学習データ生成 ===== */
+
+            /* block2 → clean学習データ */
+            block2(Xclean);
+
+            /* cleanをコピーしてplusnoise → noisy学習データ */
+            for(int y=0;y<IH;y++)
+                for(int x=0;x<IW;x++)
+                    for(int a=0;a<IN;a++)
+                        Xnoisy[y][x][a]=Xclean[y][x][a];
+            plusnoise(Xnoisy,noise_p);
+
+            /* ae_study_input.datに追記 */
+            fp=fopen("../data/clean/ae_study_input.dat","a");
+            for(int y=0;y<IH;y++)
+                for(int x=0;x<IW;x++)
+                    fprintf(fp,"%d %d %d %f\n",k,y,x,Xclean[y][x][0]);
+            fclose(fp);
+
+            /* dae_study_input.datに追記 */
+            fp=fopen("../data/noisy/dae_study_input.dat","a");
+            for(int y=0;y<IH;y++)
+                for(int x=0;x<IW;x++)
+                    fprintf(fp,"%d %d %d %f\n",k,y,x,Xnoisy[y][x][0]);
+            fclose(fp);
+
+            /* 代表5枚保存（学習データ） */
+            for(int i=0;i<N_PATTERN;i++){
+                if(k==i*step){
+                    sprintf(fname,"../data/clean/ae_study_sample%d_input.dat",k);
+                    fp=fopen(fname,"w");
+                    for(int y=0;y<IH;y++)
+                        for(int x=0;x<IW;x++)
+                            fprintf(fp,"%d %d %f\n",y,x,Xclean[y][x][0]);
+                    fclose(fp);
+
+                    sprintf(fname,"../data/noisy/dae_study_sample%d_input.dat",k);
+                    fp=fopen(fname,"w");
+                    for(int y=0;y<IH;y++)
+                        for(int x=0;x<IW;x++)
+                            fprintf(fp,"%d %d %f\n",y,x,Xnoisy[y][x][0]);
+                    fclose(fp);
+                }
+            }
+
+            /* ===== unseen データ生成 ===== */
+
+            /* block2 → clean unseenデータ */
+            block2(Xclean);
+
+            /* cleanをコピーしてplusnoise → noisy unseenデータ */
+            for(int y=0;y<IH;y++)
+                for(int x=0;x<IW;x++)
+                    for(int a=0;a<IN;a++)
+                        Xnoisy[y][x][a]=Xclean[y][x][a];
+            plusnoise(Xnoisy,noise_p);
+
+            /* unseen_input.dat(clean)に追記 */
+            fp=fopen("../data/clean/unseen_input.dat","a");
+            for(int y=0;y<IH;y++)
+                for(int x=0;x<IW;x++)
+                    fprintf(fp,"%d %d %d %f\n",k,y,x,Xclean[y][x][0]);
+            fclose(fp);
+
+            /* unseen_input.dat(noisy)に追記 */
+            fp=fopen("../data/noisy/unseen_input.dat","a");
+            for(int y=0;y<IH;y++)
+                for(int x=0;x<IW;x++)
+                    fprintf(fp,"%d %d %d %f\n",k,y,x,Xnoisy[y][x][0]);
+            fclose(fp);
+
+            /* 代表5枚保存（unseenデータ） */
+            for(int i=0;i<N_PATTERN;i++){
+                if(k==i*step){
+                    sprintf(fname,"../data/clean/unseen_sample%d_input.dat",k);
+                    fp=fopen(fname,"w");
+                    for(int y=0;y<IH;y++)
+                        for(int x=0;x<IW;x++)
+                            fprintf(fp,"%d %d %f\n",y,x,Xclean[y][x][0]);
+                    fclose(fp);
+
+                    sprintf(fname,"../data/noisy/unseen_sample%d_input.dat",k);
+                    fp=fopen(fname,"w");
+                    for(int y=0;y<IH;y++)
+                        for(int x=0;x<IW;x++)
+                            fprintf(fp,"%d %d %f\n",y,x,Xnoisy[y][x][0]);
+                    fclose(fp);
+                }
+            }
+
+            k++;
+        }
+    }
+
+    printf("done\n");
+    return 0;
+}
